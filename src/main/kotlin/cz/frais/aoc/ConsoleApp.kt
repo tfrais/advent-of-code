@@ -8,8 +8,8 @@ object ConsoleApp {
 
     private val logger = KotlinLogging.logger {}
 
-    private val solution: AdventOfCodeDaySolution = cz.frais.aoc.year2015.day24.Year2015Day24
-    private val input: String = object {}.javaClass.getResource("/2015/day24_input.txt")!!.readText()
+    private val solution: AdventOfCodeDaySolution = cz.frais.aoc.year2026.day01.Year2026Day01
+    private val input: String = object {}.javaClass.getResource("/2026/day01_input.txt")!!.readText()
 
     @JvmStatic
     fun main(args: Array<String>) {
