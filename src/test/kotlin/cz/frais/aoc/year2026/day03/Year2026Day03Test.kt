@@ -15,8 +15,8 @@ class Year2026Day03Test {
 
     @Test
     fun testComputePart2() {
-        val input = object {}.javaClass.getResource("/2026/day01_test_input.txt")!!.readText()
-        assertThat(computePart2(input)).isEqualTo(193050)
+        val input = object {}.javaClass.getResource("/2026/day03_test_input_part2.txt")!!.readText()
+        assertThat(computePart2(input)).isEqualTo(6)
     }
 
 }
