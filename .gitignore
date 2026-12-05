@@ -1,6 +1,9 @@
 src/main/resources/**/day*_input*.txt
 /python/**/inputs/
 
+# Python
+__pycache__/
+
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
