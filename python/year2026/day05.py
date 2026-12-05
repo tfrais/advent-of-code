@@ -1,8 +1,14 @@
-from collections import deque
-from pathlib import Path
 import re
+import sys
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
+
+# Keep direct script/debug launches able to import python/utils.py.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from utils import run
 
 
 _RE_ADD_DIGIT = re.compile(r"\[(\d)\]")
@@ -70,10 +76,9 @@ def part2(buttons: list[Button]) -> int:
 
 
 if __name__ == "__main__":
+    input_path = Path(__file__).parent / "inputs" / "day05_input.txt"
     buttons = [
         parse_button(token)
-        for token in Path("inputs/day05_input.txt").read_text().split()
+        for token in input_path.read_text().split()
     ]
-
-    print(f"Part 1 - {part1(buttons)}")
-    print(f"Part 2 - {part2(buttons)}")
+    run(part1, part2, buttons)
