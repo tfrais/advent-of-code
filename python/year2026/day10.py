@@ -64,8 +64,70 @@ def part1(lines: list[str]) -> int:
     )
 
 
+def distances_to_exit(lines: list[str]) -> dict[Point, int]:
+    dist: dict[Point, int] = {}
+    queue: deque[Point] = deque()
+    for y, row in enumerate(lines):
+        for x, c in enumerate(row):
+            if c == "S":
+                dist[Point(x, y)] = 0
+                queue.append(Point(x, y))
+    while queue:
+        p = queue.popleft()
+        for n in adjacent_points(p):
+            if n not in dist and lines[n.y][n.x] in [".", "@", "S"]:
+                dist[n] = dist[p] + 1
+                queue.append(n)
+    return dist
+
+
+def max_distances_to_exit(distance_to_exit_dict: dict[Point, int], positions) -> int:
+    return max(distance_to_exit_dict[position] for position in positions)
+
+
+def part2_solve_region(lines: list[str]) -> int:
+    distance_to_exit_dict = distances_to_exit(lines)
+    initial_positions = tuple(find_robots(lines))
+    # (positions of robots, how many steps they took, sum of distances)
+    states = deque([(initial_positions, 0, max_distances_to_exit(
+        distance_to_exit_dict, initial_positions))])
+    seen = {initial_positions}
+
+    while states:
+        current_positions, current_steps, current_max_distance = states.popleft()
+
+        for v in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            new_positions: list[Point] = []
+            for current_position in current_positions:
+                new_position = Point(current_position.x +
+                                     v[1], current_position.y + v[0])
+                if lines[new_position.y][new_position.x] in [".", "S", "@"]:
+                    new_positions.append(new_position)
+                else:
+                    new_positions.append(current_position)
+            next_positions = tuple(new_positions)
+            if next_positions != current_positions and next_positions not in seen:
+                if all(lines[next_position.y][next_position.x] == "S" for next_position in next_positions):
+                    print(current_steps + 1)
+                    return current_steps + 1
+
+                # pruning by distance
+                next_position_max_distance = max_distances_to_exit(
+                    distance_to_exit_dict, next_positions)
+                if (next_position_max_distance + current_steps < 600):
+                    seen.add(next_positions)
+                    states.append(
+                        (next_positions, current_steps + 1, next_position_max_distance))
+
+    raise ValueError("solution not found")
+
+
 def part2(lines: list[str]) -> int:
-    return -1
+    return prod(
+        part2_solve_region(list(group))
+        for is_blank, group in groupby(lines, key=lambda line: not line.strip())
+        if not is_blank
+    )
 
 
 if __name__ == "__main__":
